@@ -203,6 +203,7 @@ textarea {
 }
 
 .tab-panel {
+  scroll-margin-top: calc(var(--header-offset) + 1px + env(safe-area-inset-top, 0px));
   display: none;
   padding: clamp(20px, 3vw, 40px) 0 clamp(26px, 4vw, 48px);
 }
@@ -583,7 +584,7 @@ html.android-apk {
 .update-upload-form textarea::placeholder,
 .admin-lock input::placeholder,
 .admin-form input::placeholder {
-  color: #5f6870;
+  color: #adc2d5;
 }
 
 .video-filters {
