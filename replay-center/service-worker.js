@@ -1,41 +1,13 @@
-const CACHE_NAME = 'replay-center-v28-usb-auto-latest'
-const STATIC_ASSETS = ['./', './index.html', './compat-app.js', '../native-bridge.js', './remote-config.json', './native-config.json', './manifest.webmanifest', './favicon.svg']
+// Retire the cache-first worker so old bookmarks reach the assistant homepage.
+self.addEventListener("install", (event) => {
+  event.waitUntil(self.skipWaiting());
+});
 
-self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches
-      .open(CACHE_NAME)
-      .then((cache) => cache.addAll(STATIC_ASSETS))
-      .then(() => self.skipWaiting()),
-  )
-})
-
-self.addEventListener('activate', (event) => {
-  event.waitUntil(
-    caches
-      .keys()
-      .then((keys) => Promise.all(keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key))))
-      .then(() => self.clients.claim()),
-  )
-})
-
-self.addEventListener('fetch', (event) => {
-  const request = event.request
-  if (request.method !== 'GET') return
-
-  const requestUrl = new URL(request.url)
-  if (/\/(?:remote|native)-config\.json$/.test(requestUrl.pathname)) {
-    const stableKey = requestUrl.origin + requestUrl.pathname
-    event.respondWith(
-      fetch(request)
-        .then((response) => {
-          if (response.ok) caches.open(CACHE_NAME).then((cache) => cache.put(stableKey, response.clone()))
-          return response
-        })
-        .catch(() => caches.match(stableKey)),
-    )
-    return
-  }
-
-  event.respondWith(caches.match(request).then((cached) => cached || fetch(request)))
-})
+self.addEventListener("activate", (event) => {
+  event.waitUntil((async () => {
+    const names = await caches.keys();
+    await Promise.all(names.filter((name) => name.startsWith("replay-center-")).map((name) => caches.delete(name)));
+    await self.clients.claim();
+    await self.registration.unregister();
+  })());
+});

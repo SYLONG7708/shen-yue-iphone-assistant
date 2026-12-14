@@ -1,9 +1,9 @@
-const cacheName = "shen-yue-assistant-v258-usb-latest-tutorials";
+const cacheName = "shen-yue-assistant-v259-cloud-layout";
 const assets = [
   "./",
   "./index.html",
-  "./styles.css",
-  "./app.js",
+  "./styles.css?v=20261214.1",
+  "./app.js?v=20261214.1",
   "./native-bridge.js",
   "./updates.json",
   "./shen-yue-assistant-content.json",
@@ -11,13 +11,8 @@ const assets = [
   "./update-uploader/index.html",
   "./update-uploader/styles.css",
   "./update-uploader/app.js",
-  "./replay-center/index.html",
-  "./replay-center/compat-app.js",
-  "./replay-center/watch/index.html",
-  "./replay-center/remote-config.json",
+  // The Android update bridge still reads its native settings at this URL.
   "./replay-center/native-config.json",
-  "./replay-center/manifest.webmanifest",
-  "./replay-center/favicon.svg",
   "./assets/app-logo.png",
   "./assets/update-splash.png",
   "./assets/sy-product-icons.png",
@@ -43,7 +38,7 @@ self.addEventListener("install", (event) => {
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
-      Promise.all(keys.filter((key) => key !== cacheName).map((key) => caches.delete(key)))
+      Promise.all(keys.filter((key) => key.startsWith("shen-yue-assistant-") && key !== cacheName).map((key) => caches.delete(key)))
     ).then(() => self.clients.claim())
   );
 });

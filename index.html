@@ -6,158 +6,111 @@
   <meta name="theme-color" content="#071018">
   <meta name="apple-mobile-web-app-title" content="申悅助手">
   <meta name="description" content="申悅車機助手，提供車載安卓機教學、保固紀錄、LINE聯絡、電話與導航到店。">
-  <title>申悅助手</title>
+  <title>申悅車機助手</title>
   <link rel="icon" href="assets/app-logo.png">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="assets/app-logo.png">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=20261214.1">
 </head>
-<body>
+<body class="assistant-app">
   <header class="app-header">
-    <a class="brand" href="#home" aria-label="申悅車機助手">
-      <span><img src="assets/app-logo.png" alt=""></span>
-      <strong>申悅車機助手</strong>
-    </a>
-    <div class="hero-actions">
-      <button type="button" data-tab-target="tutorials">影片教學</button>
-      <button type="button" data-tab-target="warranty">保固紀錄</button>
-      <button type="button" data-tab-target="updates">更新中心</button>
-      <button type="button" data-tab-target="contact">聯絡申悅</button>
-      <button type="button" data-tab-target="replay">回放中心</button>
-    </div>
-    <div class="header-actions">
-      <a href="https://line.me/R/ti/p/@585eeefp" target="_blank" rel="noopener">LINE</a>
-      <a href="tel:0970117708">電話</a>
-      <button type="button" data-install hidden>安裝</button>
+    <div class="header-inner">
+      <a class="brand" href="#dashboard" data-tab-target="dashboard" aria-label="申悅車機助手首頁">
+        <img src="assets/app-logo.png" width="36" height="36" alt="">
+        <strong>申悅車機助手</strong>
+      </a>
+      <nav class="tab-bar" aria-label="主要功能">
+        <button type="button" class="active" data-tab-target="dashboard" aria-controls="dashboard" aria-current="page">首頁</button>
+        <button type="button" data-tab-target="tutorials" aria-controls="tutorials">教學</button>
+        <button type="button" data-tab-target="updates" aria-controls="updates">更新</button>
+        <button type="button" data-tab-target="warranty" aria-controls="warranty">保固</button>
+        <button type="button" data-tab-target="services" aria-controls="services">服務</button>
+        <button type="button" data-tab-target="contact" aria-controls="contact">聯絡</button>
+      </nav>
+      <div class="header-actions">
+        <a href="https://line.me/R/ti/p/@585eeefp" target="_blank" rel="noopener" aria-label="透過 LINE 聯絡申悅">LINE</a>
+        <a href="tel:0970117708" aria-label="撥打申悅電話">電話</a>
+        <button class="admin-gear" type="button" data-admin-shortcut aria-label="管理設定">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 8.4A3.6 3.6 0 1 0 12 15.6 3.6 3.6 0 0 0 12 8.4Zm8.2 3.6c0-.5-.1-1-.2-1.5l2-1.5-2-3.5-2.4 1a8.6 8.6 0 0 0-2.5-1.5L14.8 2h-4l-.4 3a8.6 8.6 0 0 0-2.5 1.5l-2.4-1-2 3.5 2 1.5A7.3 7.3 0 0 0 5.4 12c0 .5.1 1 .2 1.5l-2 1.5 2 3.5 2.4-1a8.6 8.6 0 0 0 2.5 1.5l.4 3h4l.4-3a8.6 8.6 0 0 0 2.5-1.5l2.4 1 2-3.5-2-1.5c.1-.5.2-1 .2-1.5Z"/>
+          </svg>
+        </button>
+      </div>
     </div>
   </header>
 
-  <main>
-    <section class="hero" id="home">
-      <img src="assets/sy-product-icons.png" alt="申悅產品服務圖標">
-      <div class="hero-glow"></div>
-      <div class="hero-content">
-        <p>Shen Yue Android Car Assistant</p>
-        <h1 data-content="heroTitle">車機教學、保固資料、售後聯絡。</h1>
+  <main class="app-main">
+    <section class="tab-panel active" id="dashboard" data-tab-panel aria-labelledby="dashboard-title">
+      <div class="hero">
+        <img src="assets/hero-car-audio.png" alt="" fetchpriority="high">
+        <div class="hero-content">
+          <h1 id="dashboard-title" data-content="heroTitle"><span>車機教學、</span><span>更新與售後服務</span></h1>
+        </div>
       </div>
+
+      <section class="dashboard-section" aria-labelledby="dashboard-functions">
+        <h2 id="dashboard-functions">常用功能</h2>
+        <div class="dashboard-grid">
+          <a href="#tutorials" data-tab-target="tutorials">
+            <strong>影片教學</strong>
+            <span>找車款與主機的播放清單</span>
+          </a>
+          <a href="#updates" data-tab-target="updates">
+            <strong>更新中心</strong>
+            <span>查版本與下載更新</span>
+          </a>
+          <a href="#warranty" data-tab-target="warranty">
+            <strong>保固紀錄</strong>
+            <span>填寫、複製與上傳資料</span>
+          </a>
+          <a href="#services" data-tab-target="services">
+            <strong>服務型錄</strong>
+            <span>查看車機與安裝項目</span>
+          </a>
+          <a href="#contact" data-tab-target="contact">
+            <strong>聯絡申悅</strong>
+            <span>LINE、電話與門市導航</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="dashboard-section" aria-labelledby="dashboard-links">
+        <h2 id="dashboard-links">常用連結</h2>
+        <div class="dashboard-links">
+          <a href="https://www.youtube.com/@shenyue6916" target="_blank" rel="noopener">YouTube 頻道</a>
+          <a href="https://www.facebook.com/cccc7708" target="_blank" rel="noopener">Facebook 粉絲頁</a>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%BD%B0%E5%8C%96%E5%B8%82%E7%AB%B9%E5%92%8C%E8%B7%AF453%E8%99%9F" target="_blank" rel="noopener">Google Maps</a>
+          <a href="https://www.shen-yue.com.tw/" target="_blank" rel="noopener">申悅官網</a>
+        </div>
+      </section>
     </section>
 
-    <nav class="tab-bar" aria-label="申悅助手分頁">
-      <button type="button" class="active" data-tab-target="dashboard">首頁</button>
-      <button type="button" data-tab-target="tutorials">教學</button>
-      <button type="button" data-tab-target="updates">更新</button>
-      <button type="button" data-tab-target="replay">回放中心</button>
-      <button type="button" data-tab-target="warranty">保固</button>
-      <button type="button" data-tab-target="services">服務</button>
-      <button type="button" data-tab-target="contact">聯絡</button>
-    </nav>
-
-    <section class="tab-panel active" id="dashboard" data-tab-panel>
+    <section class="tab-panel" id="tutorials" data-tab-panel aria-labelledby="tutorials-title">
       <div class="panel-head">
-        <p>Command Center</p>
-        <h2>申悅車機服務中控台</h2>
-      </div>
-      <div class="dashboard-grid">
-        <a href="#replay" data-tab-target="replay">回放中心</a>
-        <a href="#updates" data-tab-target="updates">更新中心</a>
-        <a href="https://www.youtube.com/@shenyue6916" target="_blank" rel="noopener">YouTube 頻道</a>
-        <a href="https://www.facebook.com/cccc7708" target="_blank" rel="noopener">Facebook</a>
-        <a href="https://maps.google.com" target="_blank" rel="noopener">Google Maps</a>
-        <a href="https://www.shen-yue.com.tw/" target="_blank" rel="noopener">申悅官網</a>
-      </div>
-    </section>
-
-    <section class="tab-panel replay-panel" id="replay" data-tab-panel>
-      <div class="panel-head replay-head">
-        <p>Replay Center</p>
-        <h2>回放中心</h2>
-      </div>
-      <div class="replay-frame-wrap">
-        <iframe class="replay-frame" src="replay-center/index.html" title="回放中心" loading="eager"></iframe>
-      </div>
-    </section>
-
-    <section class="tab-panel" id="services" data-tab-panel>
-      <div class="panel-head">
-        <p>Services</p>
-        <h2>申悅服務型錄</h2>
-      </div>
-      <div class="service-grid" data-service-grid></div>
-    </section>
-
-    <section class="tab-panel" id="tutorials" data-tab-panel>
-      <div class="panel-head">
-        <p>Guide</p>
-        <h2>車種／主機規格智慧分類教學</h2>
+        <h2 id="tutorials-title">影片教學</h2>
+        <p>依車款、主機規格或功能查找教學。</p>
       </div>
       <div class="video-tools">
-        <input type="search" data-video-search placeholder="搜尋教學：賓士、寶馬、8+256、CarPlay、藍牙、方向盤">
-        <p class="tutorial-classification-note">已依您提供的新版本自動歸類；選擇車子品牌或主機規格即可進入對應播放清單。環景教學維持原本獨立播放清單。</p>
+        <label class="video-search-label" for="video-search">搜尋教學</label>
+        <input id="video-search" type="search" data-video-search placeholder="例如 CarPlay、賓士、8+256">
         <div class="video-filters" role="group" aria-label="影片分類">
-          <button type="button" class="active" data-video-filter="all">全部</button>
-          <button type="button" data-video-filter="unit-128">8+128 以下</button>
-          <button type="button" data-video-filter="unit-256">8+256／13 吋</button>
-          <button type="button" data-video-filter="mercedes">賓士／奔馳</button>
-          <button type="button" data-video-filter="bmw">BMW／寶馬</button>
-          <button type="button" data-video-filter="surround">環景教學</button>
+          <button type="button" class="active" data-video-filter="all" aria-pressed="true">全部</button>
+          <button type="button" data-video-filter="unit-128" aria-pressed="false">8+128 以下</button>
+          <button type="button" data-video-filter="unit-256" aria-pressed="false">8+256／13 吋</button>
+          <button type="button" data-video-filter="mercedes" aria-pressed="false">賓士／奔馳</button>
+          <button type="button" data-video-filter="bmw" aria-pressed="false">BMW／寶馬</button>
+          <button type="button" data-video-filter="surround" aria-pressed="false">環景教學</button>
         </div>
       </div>
       <div class="video-grid" data-video-grid></div>
     </section>
 
-    <section class="tab-panel" id="warranty" data-tab-panel>
-      <div class="panel-head warranty-head">
-        <p>Warranty</p>
-        <h2>保固資料登錄</h2>
-        <span>依照申悅雲端捷徑格式填寫，按下儲存並直接上傳即可送到 Google Apps Script。</span>
-      </div>
-      <form class="record-form" data-record-form>
-        <label>車主姓名<input name="owner" type="text" placeholder="王先生" autocomplete="name" required></label>
-        <label>車主電話<input name="phone" type="tel" placeholder="09xx-xxx-xxx" autocomplete="tel" required></label>
-        <label>車牌號碼<input name="plate" type="text" placeholder="ABC-1234"></label>
-        <label>車款年分<input name="car" type="text" placeholder="Honda CRV 2020"></label>
-        <label>其他產品類別(自行輸入)<input name="items" type="text" placeholder="安卓機、倒車顯影"></label>
-        <label>主機規格
-          <select name="model">
-            <option>無</option>
-            <option>SY-C4 四核 2g+32g</option>
-            <option>SY-B8 八核 2g+64g</option>
-            <option>SY-A8 八核 4g+64g</option>
-            <option>SY-K8 八核 8g+128g</option>
-            <option>SY-X8 八核 8g+256g</option>
-            <option>==========================</option>
-            <option>SY-Z13 八核 8g+256g（13吋）</option>
-            <option>SY-A8-V 八核 4g+64g（環景）</option>
-            <option>SY-K8-V 八核 8g+128g（環景）</option>
-            <option>SY-X8-V 八核 8g+256g（環景）</option>
-            <option>SY-Z13-V 八核 8g+256g（13吋環景）</option>
-          </select>
-        </label>
-        <label>安裝日期<input name="installDate" type="date"></label>
-        <label>保固到期日<input name="warrantyDate" type="date"></label>
-        <label>總收款金額<input name="totalAmount" type="number" inputmode="numeric" min="0" step="1" placeholder="例如 25000"></label>
-        <label class="record-note">備註<textarea name="note" placeholder="補充說明、主機序號、保固範圍或特殊狀況"></textarea></label>
-        <div class="record-actions">
-          <button type="button" data-copy-warranty>複製保固資訊</button>
-          <button class="secondary-button" type="button" data-save-upload-warranty>儲存並直接上傳</button>
-        </div>
-      </form>
-      <article class="record-card" data-record-card>
-        <h3>目前沒有儲存紀錄</h3>
-        <p>輸入後會保存在目前裝置；按「儲存並直接上傳」會送到申悅雲端。</p>
-      </article>
-      <div class="cloud-actions">
-        <button type="button" data-clear-warranty>清除保固資料</button>
-        <p data-cloud-status>已設定申悅雲端網址，可上傳保固資料與更新中心資料。</p>
-      </div>
-    </section>
-
-    <section class="tab-panel update-panel" id="updates" data-tab-panel>
+    <section class="tab-panel update-panel" id="updates" data-tab-panel aria-labelledby="updates-title">
       <div class="update-hero">
-        <img src="assets/update-splash.png" alt="申悅更新中心啟動畫面">
+        <img src="assets/update-splash.png" alt="" width="112" height="82" loading="lazy">
         <div>
-          <h2>申悅車機更新中心</h2>
-          <span>已整合完整 APK 更新中心，可點擊每個 App 項目進入單獨頁面，查看介紹、版本與圖片後下載更新。</span>
+          <h2 id="updates-title">更新中心</h2>
+          <p>選擇應用程式，查看版本與安裝方式。</p>
         </div>
       </div>
       <div class="update-toolbar">
@@ -165,16 +118,15 @@
           <input type="url" data-update-url value="https://script.google.com/macros/s/AKfycbwrUCUeksZrWOUSDrdKgUGTS1JIPRX3c18PIKgZu_j64jBZGXjI7rnHTFjmIqUljZFzeg/exec?type=updates">
         </label>
         <div class="update-actions">
-          <button type="button" data-refresh-updates>重新整理</button>
+          <button class="primary-button" type="button" data-refresh-updates>重新整理</button>
+          <button class="secondary-button" type="button" data-open-install-permission>安裝權限</button>
           <a class="secondary-button" href="update-uploader/index.html" target="_blank" rel="noopener">一鍵上傳</a>
           <a class="secondary-button" href="docs/update-center-upload-guide.html" target="_blank" rel="noopener">上傳教學</a>
-          <button class="secondary-button" type="button" data-open-install-permission>安裝權限</button>
         </div>
       </div>
       <section class="update-upload-card" data-update-upload-card aria-labelledby="update-upload-title" hidden>
         <div class="update-upload-head">
           <div>
-            <p>Local Edit</p>
             <h3 id="update-upload-title">更新中心新增 / 修改</h3>
           </div>
           <span>儲存後會送到低權限 Google Apps Script；APK 請先放 GitHub Releases，再填直接下載網址或檔名。</span>
@@ -255,20 +207,102 @@
           <p class="update-upload-status" data-update-upload-status>新增或修改資料會同步到雲端更新清單。</p>
         </form>
       </section>
-      <div class="update-status" data-update-status>尚未讀取雲端清單。</div>
+      <div class="update-status" data-update-status role="status">尚未讀取雲端清單。</div>
       <div class="update-device" data-update-device></div>
       <div class="update-catalog-head">
-        <p>點選項目進入單獨頁面，可查看介紹、版本資訊與兩張圖片位置。</p>
+        <h3>應用程式</h3>
         <button class="secondary-button" type="button" data-update-new>新增應用</button>
       </div>
       <div class="update-list" data-update-list></div>
       <section class="update-detail-view" data-update-detail hidden></section>
     </section>
 
-    <section class="tab-panel" id="admin" data-tab-panel>
+    <section class="tab-panel" id="warranty" data-tab-panel aria-labelledby="warranty-title">
+      <div class="panel-head warranty-head">
+        <h2 id="warranty-title">保固資料登錄</h2>
+        <p>姓名和電話為必填。儲存時會同步送出到申悅保固雲端。</p>
+      </div>
+      <form class="record-form" data-record-form>
+        <fieldset class="warranty-fields owner-fields">
+          <legend>車主與車輛</legend>
+          <label>車主姓名<input name="owner" type="text" placeholder="王先生" autocomplete="name" required></label>
+          <label>車主電話<input name="phone" type="tel" placeholder="09xx-xxx-xxx" autocomplete="tel" required></label>
+          <label>車牌號碼<input name="plate" type="text" placeholder="ABC-1234"></label>
+          <label>車款與年份<input name="car" type="text" placeholder="Honda CRV 2020"></label>
+        </fieldset>
+        <fieldset class="warranty-fields equipment-fields">
+          <legend>設備與保固</legend>
+          <label>其他產品類別<input name="items" type="text" placeholder="安卓機、倒車顯影"></label>
+          <label>主機規格
+            <select name="model">
+              <option>無</option>
+              <option>SY-C4 四核 2g+32g</option>
+              <option>SY-B8 八核 2g+64g</option>
+              <option>SY-A8 八核 4g+64g</option>
+              <option>SY-K8 八核 8g+128g</option>
+              <option>SY-X8 八核 8g+256g</option>
+              <option>==========================</option>
+              <option>SY-Z13 八核 8g+256g（13吋）</option>
+              <option>SY-A8-V 八核 4g+64g（環景）</option>
+              <option>SY-K8-V 八核 8g+128g（環景）</option>
+              <option>SY-X8-V 八核 8g+256g（環景）</option>
+              <option>SY-Z13-V 八核 8g+256g（13吋環景）</option>
+            </select>
+          </label>
+          <label>安裝日期<input name="installDate" type="date"></label>
+          <label>保固到期日<input name="warrantyDate" type="date"></label>
+          <label>總收款金額<input name="totalAmount" type="number" inputmode="numeric" min="0" step="1" placeholder="例如 25000"></label>
+          <label class="record-note">備註<textarea name="note" placeholder="補充說明、主機序號、保固範圍或特殊狀況"></textarea></label>
+        </fieldset>
+        <div class="record-actions">
+          <button class="primary-button" type="button" data-save-upload-warranty>儲存並直接上傳</button>
+          <button class="secondary-button" type="button" data-copy-warranty>複製保固資訊</button>
+        </div>
+      </form>
+      <article class="record-card" data-record-card>
+        <h3>目前沒有儲存紀錄</h3>
+        <p>輸入後會保存在目前裝置；按「儲存並直接上傳」會送到申悅雲端。</p>
+      </article>
+      <div class="cloud-actions">
+        <p data-cloud-status role="status">已設定申悅保固雲端。</p>
+        <button class="secondary-button" type="button" data-clear-warranty>清除本機保固資料</button>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="services" data-tab-panel aria-labelledby="services-title">
       <div class="panel-head">
-        <p>Admin</p>
-        <h2>管理員設定</h2>
+        <h2 id="services-title">服務型錄</h2>
+      </div>
+      <div class="service-grid" data-service-grid></div>
+    </section>
+
+    <section class="tab-panel" id="contact" data-tab-panel aria-labelledby="contact-title">
+      <div class="panel-head">
+        <h2 id="contact-title">聯絡申悅</h2>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <h3>申悅安卓汽車影音</h3>
+          <p>彰化市竹和路453號<br>週一至週六 10:30–20:00</p>
+          <div class="contact-links">
+            <a href="https://line.me/R/ti/p/@585eeefp" target="_blank" rel="noopener">LINE @585eeefp</a>
+            <a href="tel:0970117708">電話 0970-117-708</a>
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%BD%B0%E5%8C%96%E5%B8%82%E7%AB%B9%E5%92%8C%E8%B7%AF453%E8%99%9F" target="_blank" rel="noopener">門市導航</a>
+            <a href="https://www.youtube.com/@shenyue6916" target="_blank" rel="noopener">YouTube 頻道</a>
+            <a href="https://www.facebook.com/cccc7708" target="_blank" rel="noopener">Facebook 粉絲頁</a>
+          </div>
+          <p class="contact-tip">詢問升級時，可附上車款年份、中控照片與想加裝的功能。</p>
+        </div>
+        <div class="qr-wrap">
+          <figure><img src="assets/qr-line.png" alt="申悅 LINE QR Code"><figcaption>掃描 LINE</figcaption></figure>
+          <figure><img src="assets/qr-phone.png" alt="申悅電話 QR Code"><figcaption>掃描撥號</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="admin" data-tab-panel aria-labelledby="admin-title">
+      <div class="panel-head">
+        <h2 id="admin-title">管理員設定</h2>
       </div>
       <div class="admin-lock" data-admin-lock>
         <label>管理 PIN<input type="password" data-admin-pin placeholder="請輸入管理 PIN"></label>
@@ -280,7 +314,7 @@
           <label>更新中心 Apps Script 網址<input name="cloudEndpoint" type="url"></label>
           <label>保固 Apps Script 網址<input name="warrantyEndpoint" type="url"></label>
           <label>遠端內容設定 JSON 網址<input name="contentConfigUrl" type="text" placeholder="shen-yue-assistant-content.json"></label>
-          <label>首頁標題<input name="heroTitle" type="text" placeholder="車機教學、保固資料、售後聯絡。"></label>
+          <label>首頁標題<input name="heroTitle" type="text" placeholder="車機教學、更新與售後服務"></label>
           <label>店家電話<input name="shopPhone" type="text" value="0970-117-708"></label>
           <label>LINE ID<input name="lineId" type="text" value="@585eeefp"></label>
           <button type="submit">儲存管理設定</button>
@@ -295,42 +329,16 @@
         <pre class="admin-output" data-admin-output>管理模式尚未開啟。</pre>
       </div>
     </section>
-
-    <section class="tab-panel" id="contact" data-tab-panel>
-      <div class="panel-head">
-        <p>Contact</p>
-        <h2>聯絡申悅</h2>
-      </div>
-      <div class="contact-grid">
-        <div>
-          <p>傳車款年份、中控照片、想升級的功能，可更快取得建議。</p>
-          <div class="contact-links">
-            <a href="tel:0970117708">電話：0970-117-708</a>
-            <a href="https://line.me/R/ti/p/@585eeefp" target="_blank" rel="noopener">LINE：@585eeefp</a>
-            <a href="https://www.youtube.com/@shenyue6916" target="_blank" rel="noopener">YouTube 頻道</a>
-            <a href="https://www.facebook.com/cccc7708" target="_blank" rel="noopener">Facebook 粉絲頁</a>
-          </div>
-        </div>
-        <div class="qr-wrap">
-          <figure><img src="assets/qr-line.png" alt="申悅 LINE QR Code"><figcaption>掃描 LINE</figcaption></figure>
-          <figure><img src="assets/qr-phone.png" alt="申悅電話 QR Code"><figcaption>掃描撥號</figcaption></figure>
-        </div>
-      </div>
-    </section>
-
   </main>
 
-  <button class="admin-gear" type="button" data-admin-shortcut aria-label="管理設定">
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M12 8.4A3.6 3.6 0 1 0 12 15.6 3.6 3.6 0 0 0 12 8.4Zm8.2 3.6c0-.5-.1-1-.2-1.5l2-1.5-2-3.5-2.4 1a8.6 8.6 0 0 0-2.5-1.5L14.8 2h-4l-.4 3a8.6 8.6 0 0 0-2.5 1.5l-2.4-1-2 3.5 2 1.5A7.3 7.3 0 0 0 5.4 12c0 .5.1 1 .2 1.5l-2 1.5 2 3.5 2.4-1a8.6 8.6 0 0 0 2.5 1.5l.4 3h4l.4-3a8.6 8.6 0 0 0 2.5-1.5l2.4 1 2-3.5-2-1.5c.1-.5.2-1 .2-1.5Z"/>
-    </svg>
-  </button>
-
   <footer class="app-footer">
-    <p>申悅安卓汽車影音｜彰化市竹和路453號｜週一至週六 10:30-20:00</p>
+    <div class="footer-inner">
+      <p>申悅安卓汽車影音｜彰化市竹和路453號｜<span>週一至週六 10:30–20:00</span></p>
+      <button class="secondary-button" type="button" data-install hidden>安裝網頁版</button>
+    </div>
   </footer>
 
   <script src="native-bridge.js"></script>
-  <script src="app.js"></script>
+  <script src="app.js?v=20261214.1"></script>
 </body>
 </html>

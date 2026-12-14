@@ -39,7 +39,6 @@ const defaultApkReleaseDownloadBase = "https://github.com/SYLONG7708/update/rele
 const maxInlineImageUploadBytes = 8 * 1024 * 1024;
 const maxInlineApkUploadBytes = 24 * 1024 * 1024;
 const isAndroidApk = /\bShenYueAndroidApk\//i.test(navigator.userAgent || "");
-const tabScrollBehavior = isAndroidApk ? "auto" : "smooth";
 const updateUploadFileTargets = {
   iconFile: { fieldName: "iconUrl", kind: "image", label: "應用圖標" },
   firstImageFile: { fieldName: "firstImageUrl", kind: "image", label: "第一張圖片" },
@@ -94,7 +93,7 @@ let lastParsedUploadApk = null;
 let updateUploadApkInspectionId = 0;
 
 const defaultContent = {
-  heroTitle: "車機教學、保固資料、售後聯絡。",
+  heroTitle: "車機教學、更新與售後服務",
   services: [
     { number: "01", title: "車載安卓機", description: "13 吋高解析大螢幕升級，整合導航、影音、CarPlay、倒車顯影與原車控制，讓車艙變成直覺好用的智慧中控。", iconClass: "custom-icon android-icon" },
     { number: "02", title: "360 環景系統", description: "四鏡頭全景輔助搭配專業校正，停車、窄巷、會車更有掌握，降低視線死角與碰撞風險。", iconClass: "custom-icon surround-icon" },
@@ -577,7 +576,14 @@ function applyContent(content = {}) {
     heroTitle: content.heroTitle || settings.heroTitle || defaultContent.heroTitle
   };
 
-  document.querySelector('[data-content="heroTitle"]').textContent = merged.heroTitle;
+  const heading = document.querySelector('[data-content="heroTitle"]');
+  const phrases = String(merged.heroTitle).split("、");
+  heading.textContent = "";
+  phrases.forEach((phrase, index) => {
+    const line = document.createElement("span");
+    line.textContent = index === phrases.length - 1 ? phrase : phrase + "、";
+    heading.appendChild(line);
+  });
   renderServices(merged.services || defaultContent.services);
 }
 
@@ -585,9 +591,10 @@ function renderServices(services) {
   serviceGrid.innerHTML = services.map((service) => `
     <article>
       <div class="service-icon ${escapeHtml(service.iconClass)}"></div>
-      <strong>${escapeHtml(service.number)}</strong>
-      <h3>${escapeHtml(service.title)}</h3>
-      <p>${escapeHtml(service.description)}</p>
+      <div>
+        <h3>${escapeHtml(service.title)}</h3>
+        <p>${escapeHtml(service.description)}</p>
+      </div>
     </article>
   `).join("");
 }
@@ -2306,6 +2313,11 @@ function renderVideos() {
     return inCategory && inQuery;
   });
 
+  if (!filtered.length) {
+    videoGrid.innerHTML = '<p class="video-empty" role="status">沒有符合的教學。可換個關鍵字，或選「全部」。</p>';
+    return;
+  }
+
   videoGrid.innerHTML = filtered.map((video) => {
     const originalIndex = videos.indexOf(video);
     const playlistCount = getVideoPlaylistItems(video).length;
@@ -2731,10 +2743,15 @@ function getUpdateState(item, installed) {
 
 function renderUpdateIcon(item, installed, index) {
   const state = getUpdateState(item, installed);
+  const icon = resolveManifestRelativeUrl(item.iconUrl || item.imageUrl, "assets/app-logo.png");
+  const badge = hasNativeUpdater()
+    ? '<span class="status-pill ' + state.pillClass + '">' + state.pill + '</span>'
+    : "";
 
   return `
     <button class="update-icon-card" type="button" data-update-open="${index}">
-      <span class="status-pill ${state.pillClass}">${state.pill}</span>
+      <img src="${escapeHtml(icon)}" width="52" height="52" alt="" loading="lazy" onerror="this.onerror=null;this.src='assets/app-logo.png';">
+      ${badge}
       <strong>${escapeHtml(item.name || item.id || "未命名 APK")}</strong>
       <small>${escapeHtml(item.versionName || "版本未標示")}</small>
     </button>
@@ -2897,21 +2914,21 @@ async function installUpdateFromCard(index) {
   }, 700);
 }
 
-function switchTab(tabId) {
-  document.querySelectorAll("[data-tab-panel]").forEach((panel) => {
-    panel.classList.toggle("active", panel.id === tabId);
+function switchTab(requestedTabId) {
+  const panels = [...document.querySelectorAll("[data-tab-panel]")];
+  const tabId = panels.some((panel) => panel.id === requestedTabId) ? requestedTabId : "dashboard";
+
+  panels.forEach((panel) => panel.classList.toggle("active", panel.id === tabId));
+  document.querySelectorAll(".tab-bar [data-tab-target]").forEach((button) => {
+    const active = button.dataset.tabTarget === tabId;
+    button.classList.toggle("active", active);
+    if (active) button.setAttribute("aria-current", "page");
+    else button.removeAttribute("aria-current");
   });
-  document.querySelectorAll("[data-tab-target]").forEach((button) => {
-    button.classList.toggle("active", button.dataset.tabTarget === tabId);
-  });
-  if (tabId === "updates") {
-    initUpdateCenter();
-  }
-  const panel = document.getElementById(tabId);
-  if (panel) {
-    if (location.hash !== `#${tabId}`) history.replaceState(null, "", `#${tabId}`);
-    panel.scrollIntoView({ behavior: tabScrollBehavior, block: "start" });
-  }
+
+  if (tabId === "updates") initUpdateCenter();
+  if (location.hash !== `#${tabId}`) history.replaceState(null, "", `#${tabId}`);
+  window.scrollTo(0, 0);
 }
 
 function restoreChecklist() {
@@ -2965,6 +2982,7 @@ document.querySelector("[data-clear-warranty]").addEventListener("click", () => 
 document.addEventListener("click", async (event) => {
   const tabButton = event.target.closest("[data-tab-target]");
   if (tabButton) {
+    event.preventDefault();
     switchTab(tabButton.dataset.tabTarget);
     return;
   }
@@ -3098,7 +3116,9 @@ document.addEventListener("click", async (event) => {
   if (videoFilter) {
     activeVideoCategory = videoFilter.dataset.videoFilter;
     document.querySelectorAll("[data-video-filter]").forEach((button) => {
-      button.classList.toggle("active", button === videoFilter);
+      const active = button === videoFilter;
+      button.classList.toggle("active", active);
+      button.setAttribute("aria-pressed", String(active));
     });
     renderVideos();
   }
@@ -3228,7 +3248,7 @@ installButton.addEventListener("click", async () => {
 
 if ("serviceWorker" in navigator && location.hostname !== "appassets.androidplatform.net") {
   window.addEventListener("load", () => {
-    navigator.serviceWorker.register("service-worker.js");
+    navigator.serviceWorker.register("service-worker.js", { updateViaCache: "none" }).catch(() => {});
   });
 }
 
@@ -3253,11 +3273,7 @@ syncUpdateUploadFileLabels();
 if (updateUrlInput) {
   updateUrlInput.value = getPreferredUpdateManifestUrl();
 }
-if (location.hash) {
-  const tabId = location.hash.slice(1);
-  if (document.getElementById(tabId)?.matches("[data-tab-panel]")) {
-    switchTab(tabId);
-  }
-}
+if (location.hash) switchTab(location.hash.slice(1));
+window.addEventListener("hashchange", () => switchTab(location.hash.slice(1)));
 checkRemoteContentNow({ force: true });
 cloudStatus.textContent = "已設定申悅雲端網址，可上傳保固資料與更新中心資料。";
