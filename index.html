@@ -10,7 +10,7 @@
   <link rel="icon" href="assets/app-logo.png">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="assets/app-logo.png">
-  <link rel="stylesheet" href="styles.css?v=20261214.2">
+  <link rel="stylesheet" href="styles.css?v=20261214.3">
 </head>
 <body class="assistant-app">
   <header class="app-header">
@@ -225,34 +225,38 @@
       <form class="record-form" data-record-form>
         <fieldset class="warranty-fields owner-fields">
           <legend>車主與車輛</legend>
-          <label>車主姓名<input name="owner" type="text" placeholder="王先生" autocomplete="name" required></label>
-          <label>車主電話<input name="phone" type="tel" placeholder="09xx-xxx-xxx" autocomplete="tel" required></label>
-          <label>車牌號碼<input name="plate" type="text" placeholder="ABC-1234"></label>
-          <label>車款與年份<input name="car" type="text" placeholder="Honda CRV 2020"></label>
+          <div class="warranty-field-grid">
+            <label>車主姓名<input name="owner" type="text" placeholder="王先生" autocomplete="name" required></label>
+            <label>車主電話<input name="phone" type="tel" placeholder="09xx-xxx-xxx" autocomplete="tel" required></label>
+            <label>車牌號碼<input name="plate" type="text" placeholder="ABC-1234"></label>
+            <label>車款與年份<input name="car" type="text" placeholder="Honda CRV 2020"></label>
+          </div>
         </fieldset>
         <fieldset class="warranty-fields equipment-fields">
           <legend>設備與保固</legend>
-          <label>其他產品類別<input name="items" type="text" placeholder="安卓機、倒車顯影"></label>
-          <label>主機規格
-            <select name="model">
-              <option>無</option>
-              <option>SY-C4 四核 2g+32g</option>
-              <option>SY-B8 八核 2g+64g</option>
-              <option>SY-A8 八核 4g+64g</option>
-              <option>SY-K8 八核 8g+128g</option>
-              <option>SY-X8 八核 8g+256g</option>
-              <option>==========================</option>
-              <option>SY-Z13 八核 8g+256g（13吋）</option>
-              <option>SY-A8-V 八核 4g+64g（環景）</option>
-              <option>SY-K8-V 八核 8g+128g（環景）</option>
-              <option>SY-X8-V 八核 8g+256g（環景）</option>
-              <option>SY-Z13-V 八核 8g+256g（13吋環景）</option>
-            </select>
-          </label>
-          <label>安裝日期<input name="installDate" type="date"></label>
-          <label>保固到期日<input name="warrantyDate" type="date"></label>
-          <label>總收款金額<input name="totalAmount" type="number" inputmode="numeric" min="0" step="1" placeholder="例如 25000"></label>
-          <label class="record-note">備註<textarea name="note" placeholder="補充說明、主機序號、保固範圍或特殊狀況"></textarea></label>
+          <div class="warranty-field-grid">
+            <label>其他產品類別<input name="items" type="text" placeholder="安卓機、倒車顯影"></label>
+            <label>主機規格
+              <select name="model">
+                <option>無</option>
+                <option>SY-C4 四核 2g+32g</option>
+                <option>SY-B8 八核 2g+64g</option>
+                <option>SY-A8 八核 4g+64g</option>
+                <option>SY-K8 八核 8g+128g</option>
+                <option>SY-X8 八核 8g+256g</option>
+                <option>==========================</option>
+                <option>SY-Z13 八核 8g+256g（13吋）</option>
+                <option>SY-A8-V 八核 4g+64g（環景）</option>
+                <option>SY-K8-V 八核 8g+128g（環景）</option>
+                <option>SY-X8-V 八核 8g+256g（環景）</option>
+                <option>SY-Z13-V 八核 8g+256g（13吋環景）</option>
+              </select>
+            </label>
+            <label>安裝日期<input name="installDate" type="date"></label>
+            <label>保固到期日<input name="warrantyDate" type="date"></label>
+            <label>總收款金額<input name="totalAmount" type="number" inputmode="numeric" min="0" step="1" placeholder="例如 25000"></label>
+            <label class="record-note">備註<textarea name="note" placeholder="補充說明、主機序號、保固範圍或特殊狀況"></textarea></label>
+          </div>
         </fieldset>
         <div class="record-actions">
           <button class="primary-button" type="button" data-save-upload-warranty>儲存並直接上傳</button>

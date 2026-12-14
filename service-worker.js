@@ -1,8 +1,8 @@
-const cacheName = "shen-yue-assistant-v260-cloud-layout";
+const cacheName = "shen-yue-assistant-v261-car-fieldset";
 const assets = [
   "./",
   "./index.html",
-  "./styles.css?v=20261214.2",
+  "./styles.css?v=20261214.3",
   "./app.js?v=20261214.1",
   "./native-bridge.js",
   "./updates.json",

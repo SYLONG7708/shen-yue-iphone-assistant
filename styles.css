@@ -937,14 +937,17 @@ body.video-modal-open {
 }
 
 .warranty-fields {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
   min-inline-size: 0;
   margin: 0;
   padding: 10px 14px 14px;
   border: 1px solid var(--line);
   border-radius: 9px;
+}
+
+.warranty-field-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
 }
 
 .warranty-fields legend {
@@ -1097,6 +1100,7 @@ body.video-modal-open {
 .contact-links a {
   justify-content: start;
   min-height: 48px;
+  padding-inline: 12px;
   overflow-wrap: anywhere;
 }
 
@@ -2060,7 +2064,7 @@ body.video-modal-open {
 }
 
 @media (max-width: 390px) {
-  .warranty-fields {
+  .warranty-field-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 }
